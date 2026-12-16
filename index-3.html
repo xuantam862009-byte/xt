@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ôn tập Vật lí 12 – Chương I: Vật lí nhiệt (lí thuyết)</title>
+<meta name="claude:search" content="Ngân hàng 148 câu trắc nghiệm lí thuyết Vật lí 12 chương Vật lí nhiệt (cấu trúc chất, nội năng, nhiệt dung riêng, nóng chảy, hoá hơi, thang nhiệt độ). Hai chế độ: ôn tập chấm ngay và thi thử có đồng hồ, chọn số câu, điểm thang 10, giao diện tối.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#d9dee8;--pr:#2f5bea;--ok:#12805c;--okb:#dcf5ea;--no:#c62f2f;--nob:#fde4e4;--fl:#e6a100;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--tx:#e7eaf2;--mu:#9aa4b8;--bd:#2d3750;--pr:#6c8cff;--ok:#4cd6a0;--okb:#12392d;--no:#ff7b7b;--nob:#3d1c1c;--fl:#ffc247;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--tx:#e7eaf2;--mu:#9aa4b8;--bd:#2d3750;--pr:#6c8cff;--ok:#4cd6a0;--okb:#12392d;--no:#ff7b7b;--nob:#3d1c1c;--fl:#ffc247;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:0}.sub{color:var(--mu);font-size:.9rem;margin:2px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px}
+button.on,button.pri{background:var(--pr);border-color:var(--pr);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:12px}
+.stats{display:flex;gap:18px;flex-wrap:wrap}.stats b{font-size:1.3rem;display:block}.stats span{color:var(--mu);font-size:.85rem}
+.pal{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow-y:auto;margin-top:12px;padding:4px 2px}
+.pal button{min-width:40px;height:36px;padding:0 4px;border-radius:8px;position:relative;font-size:.85rem}
+.pal .cur{outline:2px solid var(--pr)}.pal .done{background:var(--bd)}
+.pal .ok{background:var(--okb);border-color:var(--ok)}.pal .bad{background:var(--nob);border-color:var(--no)}
+.pal .fl::after{content:"★";position:absolute;top:-6px;right:-3px;font-size:.8rem;color:var(--fl)}
+.q{font-weight:600;font-size:1.06rem;margin:6px 0 12px}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin-bottom:8px;border-radius:12px;padding:10px 12px}
+.o i{font-style:normal;font-weight:700;min-width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bd);display:grid;place-items:center;font-size:.85rem;flex:none}
+.o.sel{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 14%,var(--card))}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.bad{border-color:var(--no);background:var(--nob)}
+.exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:8px;font-size:.93rem}
+.exp.warn{border-color:var(--fl);background:color-mix(in srgb,var(--fl) 16%,var(--card))}
+.res{text-align:center}.res .big{font-size:2.4rem;font-weight:800;color:var(--pr)}
+.tm{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem}.tm.low{color:var(--no)}
+.hint{color:var(--mu);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="row"><div><h1>Ôn tập Vật lí 12 – Chương I: Vật lí nhiệt</h1><div class="sub" id="sub"></div></div><div class="sp"></div>
+  <button id="th">🌙 Giao diện tối</button><button id="rs">↺ Xóa tiến độ</button></div>
+  <div class="row" style="margin-top:6px"><button id="mS" class="on">📖 Ôn tập (chấm ngay)</button><button id="mE">⏱️ Thi thử (nộp bài)</button></div>
+  <div class="card"><div class="row" id="rng"></div></div>
+  <div class="card" id="top"></div>
+  <div id="main">
+    <div class="card"><div class="row" id="flt"></div>
+      <div class="row" style="margin-top:8px"><button id="shA">🔀 Xáo đáp án</button><button id="shQ">🔀 Trộn câu</button></div>
+      <div class="pal" id="pal"></div></div>
+    <div class="card" id="qc"></div>
+    <div class="row" style="margin-top:12px"><button id="pv">← Câu trước</button><div class="sp"></div><button id="nx" class="pri">Câu tiếp →</button></div>
+  </div>
+  <p class="hint">Phím tắt: A/B/C/D (hoặc 1–4) chọn đáp án, ← / → chuyển câu. Nguồn câu hỏi và đáp án: bài kiểm tra Chương I trên Azota (đã đối chiếu lại bằng kiến thức SGK).</p>
+</div>
+<script>
+const RAW=`1¦Hiện tượng mặt đường nhựa vào mùa hè "nhấp nháy" như có nước là do:¦Nước dưới đất bốc lên.¦Sự thay đổi chiết suất của lớp không khí sát mặt đất do bị nung nóng không đều (hiện tượng ảo ảnh).¦Nhựa đường phản chiếu ánh sáng mặt trời.¦Nhựa đường bị nóng chảy thành lỏng.¦B
+2¦Trong quá trình làm lạnh chất lỏng để đông đặc, nội năng của hệ sẽ:¦Tăng rồi giảm.¦Không đổi vì nhiệt độ không đổi.¦Tăng do các phân tử sắp xếp lại.¦Giảm do nhiệt lượng toả ra môi trường.¦D
+3¦Cấu trúc của chất lỏng khác với chất khí chủ yếu ở điểm nào?¦Khoảng cách phân tử lỏng lớn hơn khí.¦Hình dạng chất lỏng luôn là hình cầu.¦Thể tích chất lỏng không thay đổi khi nén.¦Phân tử lỏng hoàn toàn đứng yên.¦C
+4¦Tại sao khi đổ nước sôi vào cốc bằng nhựa mỏng, cốc thường bị biến dạng?¦Do áp suất trong cốc tăng lên.¦Do nước sôi có khối lượng lớn.¦Do nước sôi làm nhựa bị cháy.¦Do nhiệt độ cao làm yếu các liên kết phân tử trong nhựa vô định hình, khiến nó dễ bị chảy/mềm đi.¦D
+5¦Công thức ΔU = Q áp dụng cho quá trình nào dưới đây?¦Quá trình cọ xát vật lên mặt nhám.¦Quá trình khí dãn nở đẩy pit-tông trong điều kiện cách nhiệt.¦Quá trình hơ nóng khí trong xilanh có pit-tông tự do dãn nở.¦Quá trình hơ nóng vật rắn (bỏ qua sự nở vì nhiệt).¦D
+6¦Sắp xếp khoảng cách trung bình giữa các phân tử theo thứ tự tăng dần ở các thể của vật chất (trường hợp tổng quát):¦Rắn, lỏng, khí¦Khí, rắn, lỏng¦Khí, lỏng, rắn¦Lỏng, rắn, khí¦A
+7¦Trong thí nghiệm đo nhiệt nóng chảy riêng của nước đá, tại sao cần dùng nước đá vụn?¦Để dễ cân khối lượng.¦Để tiết kiệm nước đá.¦Để giảm nhiệt độ của nước đá xuống dưới 0 °C.¦Để quá trình nóng chảy diễn ra nhanh và đồng đều hơn.¦D
+8¦Đơn vị của nhiệt dung riêng trong hệ SI là:¦Cal/g¦J/kg¦J/(kg.K)¦J/K¦C
+9¦Sự sôi khác với sự bay hơi ở điểm nào?¦Không cần cung cấp nhiệt lượng.¦Chỉ xảy ra trên bề mặt chất lỏng.¦Xảy ra ở mọi nhiệt độ.¦Xảy ra cả trên bề mặt và trong lòng chất lỏng.¦D
+10¦Sự nóng chảy của chất rắn kết tinh diễn ra ở:¦Nhiệt độ càng cao nếu khối lượng càng lớn.¦Một nhiệt độ xác định không đổi (ở áp suất nhất định).¦Nhiệt độ phòng.¦Một khoảng nhiệt độ biến thiên liên tục.¦B
+11¦Nguyên lí không của Nhiệt động lực học phát biểu rằng:¦Nhiệt không thể tự truyền từ vật lạnh sang vật nóng.¦Nếu hai vật A và B cùng cân bằng nhiệt với vật C thì A và B cân bằng nhiệt với nhau.¦Nội năng của một hệ cô lập là không đổi.¦Mọi vật đều có nội năng.¦B
+12¦Tại sao các vùng gần biển thường có khí hậu ôn hoà hơn trong đất liền?¦Vì bề mặt nước biển phản xạ toàn bộ ánh sáng mặt trời.¦Vì nước biển có nhiệt nóng chảy riêng nhỏ.¦Vì nước biển có nhiệt dung riêng lớn, hấp thụ và toả nhiệt chậm.¦Vì nước biển luôn chuyển động làm không khí mát mẻ.¦C
+13¦Sự nóng chảy là quá trình chuyển thể từ:¦Thể rắn sang thể khí.¦Thể lỏng sang thể khí.¦Thể rắn sang thể lỏng.¦Thể lỏng sang thể rắn.¦C
+14¦Một vật có nhiệt dung riêng là 460 J/kg.K. Con số này có nghĩa là:¦Khi 1 kg chất đó giảm 1 K, nó thu vào 460 J.¦Để 1 kg chất đó tăng thêm 1 K cần cung cấp nhiệt lượng 460 J.¦460 kg chất đó cần 1 J để tăng 1 K.¦Ở nhiệt độ phòng, vật đó luôn có năng lượng 460 J.¦B
+15¦Động năng chuyển động nhiệt của phân tử bao gồm những loại nào?¦Động năng tịnh tiến, động năng quay và động năng dao động.¦Chỉ có động năng dao động.¦Chỉ có động năng quay.¦Chỉ có động năng tịnh tiến.¦A
+16¦Một khối khí thực hiện một chu trình kín (trạng thái cuối trùng với trạng thái đầu). Kết luận nào sau đây ĐÚNG?¦Q = 0¦ΔU = A¦ΔU = 0¦A = 0¦C
+17¦Biểu thức của nguyên lí 1 Nhiệt động lực học là:¦ΔU = A + Q¦A = ΔU + Q¦Q = ΔU + A¦ΔU = A - Q¦A
+18¦Tại sao thực phẩm để trong ngăn đá tủ lạnh thường bị khô (mất nước)?¦Do nước trong thực phẩm biến thành đá.¦Do tủ lạnh hút nước trực tiếp.¦Do hiện tượng thăng hoa của nước đá từ bề mặt thực phẩm vào không khí khô của tủ lạnh.¦Do thực phẩm tự toả nhiệt.¦C
+19¦Quá trình nào sau đây làm thay đổi nội năng bằng cách thực hiện công?¦Đun nồi nước trên bếp gas.¦Cọ xát đồng xu lên mặt bàn làm đồng xu nóng lên.¦Thả một thỏi sắt nóng vào cốc nước lạnh.¦Phơi áo quần dưới nắng.¦B
+20¦Tính chất "đẳng hướng" thường thuộc về loại chất rắn nào?¦Chất rắn đơn tinh thể.¦Thạch anh.¦Kim cương.¦Chất rắn vô định hình và chất rắn đa tinh thể.¦D
+21¦Để đo nhiệt dung riêng của nước trong thực hành, ta thường dùng thiết bị gì để cách nhiệt với môi trường?¦Cân điện tử¦Ampe kế¦Nhiệt kế¦Nhiệt lượng kế¦D
+22¦Tại sao khi ta thở vào lòng bàn tay trong mùa đông lại thấy ấm, nhưng thổi mạnh vào tay lại thấy mát?¦Do nhiệt độ hơi thở thay đổi.¦Thở chậm truyền nhiệt từ hơi thở; thổi mạnh làm tăng tốc độ bay hơi nước trên da tay nên thấy mát.¦Do cơ tay co giãn.¦Do tâm lí của con người.¦B
+23¦Phát biểu nào sau đây về nội năng là SAI?¦Đơn vị của nội năng là Joule (J).¦Vật có nhiệt độ 0 °C thì không có nội năng.¦Nội năng có thể chuyển hoá thành cơ năng.¦Nội năng của vật phụ thuộc vào nhiệt độ và thể tích.¦B
+24¦Quy ước dấu A < 0 trong nguyên lí 1 NĐLH có nghĩa là:¦Nội năng của hệ luôn giảm.¦Hệ nhận công từ bên ngoài.¦Hệ thực hiện công (sinh công) lên vật khác.¦Hệ bị nén lại.¦C
+25¦Theo mô hình động học phân tử, giữa các phân tử khí có lực hút rất yếu nên chúng:¦Chuyển động hoàn toàn tự do và chiếm toàn bộ thể tích bình chứa.¦Chỉ chuyển động theo một hướng.¦Có thể tích xác định.¦Luôn dính chặt vào nhau.¦A
+26¦Tại sao khi chế biến món chiên, nhiệt độ của dầu có thể cao hơn nhiều so với nước sôi?¦Do dầu toả nhiệt mạnh hơn.¦Do dầu không bay hơi.¦Do nhiệt độ sôi của dầu cao hơn nhiều so với nhiệt độ sôi của nước.¦Do dầu có nhiệt dung riêng lớn hơn nước.¦C
+27¦Khi nhìn vào bảng số liệu nhiệt dung riêng trong SGK, tại sao nhiệt dung riêng của nước lại lớn hơn nhiều so với sắt?¦Vì nước nặng hơn sắt.¦Vì nước dễ bay hơi hơn.¦Vì liên kết giữa các phân tử nước phức tạp hơn, cần nhiều năng lượng hơn để làm tăng động năng nhiệt.¦Vì sắt là chất rắn kết tinh.¦C
+28¦Thiết bị "Cảm biến nhiệt độ" trong các bài thực hành vật lí 12 thường hoạt động dựa trên nguyên lí:¦Sự thay đổi màu sắc của kim loại.¦Sự thay đổi khối lượng của vật.¦Sự thay đổi điện trở của vật liệu theo nhiệt độ.¦Sự dãn nở của cột thuỷ ngân.¦C
+29¦Theo mô hình động học phân tử, phát biểu nào sau đây là KHÔNG chính xác?¦Giữa các phân tử luôn có khoảng cách.¦Vật chất được cấu tạo bởi các phân tử.¦Các phân tử ở thể rắn hoàn toàn đứng yên.¦Nhiệt độ càng cao, phân tử chuyển động càng nhanh.¦C
+30¦Nhiệt lượng cần thiết để làm nóng một vật KHÔNG phụ thuộc vào:¦Hình dạng ban đầu của vật.¦Độ tăng nhiệt độ.¦Khối lượng của vật.¦Bản chất của chất làm vật.¦A
+31¦Nhiệt dung riêng (c) của một chất là nhiệt lượng cần cung cấp để:¦Toàn bộ khối chất nóng chảy hoàn toàn.¦Toàn bộ khối chất tăng thêm 1 độ C.¦1 kg chất đó nóng chảy hoàn toàn.¦1 kg chất đó tăng thêm 1 độ C (hoặc 1 K).¦D
+32¦Tại sao nhiệt độ của cơ thể người bình thường luôn duy trì quanh mức 37 °C?¦Do tim đập toả ra nhiệt lượng cố định.¦Do cơ thể không trao đổi nhiệt với môi trường.¦Do sự cân bằng giữa quá trình sinh nhiệt (nội năng từ thức ăn) và toả nhiệt (qua da, mồ hôi).¦Do cơ thể là một vật cách nhiệt hoàn hảo.¦C
+33¦Tại sao lốp xe đạp bơm căng để ngoài nắng dễ bị nổ?¦Do không khí trong lốp tự biến mất.¦Do cao su bị nóng chảy.¦Nhiệt độ tăng làm các phân tử khí chuyển động mạnh, va chạm vào thành lốp nhiều hơn làm áp suất tăng vượt mức.¦Do ánh sáng mặt trời làm hỏng van xe.¦C
+34¦Phát biểu nào sau đây là đặc điểm của chất rắn đa tinh thể?¦Có tính đẳng hướng (do các tinh thể con sắp xếp hỗn độn).¦Ví dụ như thuỷ tinh, nhựa đường.¦Có tính dị hướng.¦Không có nhiệt độ nóng chảy xác định.¦A
+35¦Nhiệt dung riêng của nước là 4200 J/kg.K, của đồng là 380 J/kg.K. Nếu cung cấp cùng một nhiệt lượng cho cùng một khối lượng nước và đồng thì:¦Hai chất tăng nhiệt độ như nhau.¦Đồng tăng nhiệt độ hơn nước.¦Đồng nóng chảy trước nước.¦Nước tăng nhiệt độ nhiều hơn đồng.¦B
+36¦Nội năng của một hệ có thể biến đổi do:¦Không thể đổi trừ khi thay đổi khối lượng.¦Chỉ do truyền nhiệt.¦Do cả thực hiện công và truyền nhiệt.¦Chỉ do thực hiện công.¦C
+37¦Đơn vị J/kg.K có thể viết lại tương đương là:¦J/kg.°C¦kg.K/J¦J.kg/K¦W/m.K¦A
+38¦Tại sao trong các máy móc, người ta thường dùng dầu nhờn để bôi trơn?¦Để máy nhìn đẹp hơn.¦Để tăng tốc độ chạy của máy.¦Để máy không bị rỉ sét (chỉ là phụ).¦Để giảm ma sát, hạn chế việc chuyển hoá cơ năng thành nội năng làm máy nóng lên.¦D
+39¦Nếu cung cấp cho hệ một nhiệt lượng 200 J và hệ sinh một công 50 J, độ biến thiên nội năng của hệ là:¦150 J¦250 J¦-150 J¦-250 J¦A
+40¦Đồ thị biểu diễn mối liên hệ giữa nhiệt độ Celsius (t) và nhiệt độ Kelvin (T) có dạng:¦Một đường cong parabol.¦Một đường thẳng không đi qua gốc toạ độ.¦Một đường thẳng đi qua gốc toạ độ.¦Một đường thẳng song song với trục hoành.¦B
+41¦Khi nấu thức ăn bằng nồi áp suất, thức ăn nhanh chín hơn là do:¦Nồi áp suất kín nên không có vi khuẩn chui vào.¦Áp suất cao làm tăng nhiệt độ sôi của nước, giúp thức ăn tiếp nhận nhiệt độ cao hơn 100 °C.¦Do nước trong nồi áp suất không bao giờ bay hơi.¦Nồi áp suất toả nhiệt mạnh hơn.¦B
+42¦Nhiệt độ sôi của chất lỏng phụ thuộc vào:¦Áp suất khí trên mặt thoáng.¦Diện tích mặt thoáng.¦Hình dạng bình chứa.¦Khối lượng chất lỏng.¦A
+43¦Đồ thị biểu diễn nhiệt độ theo thời gian của chất rắn vô định hình khi nung nóng là:¦Một đường nằm ngang hoàn toàn.¦Một đường đi lên liên tục (không có đoạn nằm ngang).¦Một đường đi xuống.¦Một đường có đoạn nằm ngang.¦B
+44¦Hiện tượng "khí dãn nở sinh công" làm giảm nội năng được ứng dụng trong thiết bị nào?¦Máy làm lạnh (tủ lạnh, điều hoà).¦Bếp gas.¦Đèn sợi đốt.¦Bàn là điện.¦A
+45¦Trong bài thực hành đo nhiệt dung riêng bằng nguồn điện, năng lượng toả ra từ dây điện trở được tính bằng công thức nào?¦W = UI/t¦W = I^2.t¦W = UIt¦W = U/I¦C
+46¦Tại sao khi xịt nước hoa ở một góc phòng, một lát sau cả phòng đều ngửi thấy mùi?¦Do nước hoa tự phân huỷ thành khí.¦Do nhiệt độ trong phòng quá cao.¦Do hiện tượng khuếch tán (các phân tử nước hoa chuyển động hỗn loạn về mọi phía).¦Do gió thổi mùi đi.¦C
+47¦Tại sao các tinh thể muối ăn thường có hình lập phương?¦Do sự ngẫu nhiên của tự nhiên.¦Do con người mài giũa.¦Do các ion Na+ và Cl- sắp xếp theo một trật tự hình học xác định trong mạng tinh thể.¦Do nước biển có hình dạng đó.¦C
+48¦Quá trình truyền nhiệt bằng hình thức đối lưu chủ yếu xảy ra ở:¦Chất lỏng và chất khí.¦Chất rắn và chất lỏng.¦Chỉ trong chân không.¦Chất rắn và chân không.¦A
+49¦Tại sao khi mở nắp chai nước ngọt có gas, ta thường thấy một làn "khói" mỏng ở miệng chai?¦Do khí gas bị cháy.¦Do phản ứng hoá học giữa nước và không khí.¦Khí dãn nở sinh công làm nội năng giảm, nhiệt độ hạ thấp khiến hơi nước xung quanh ngưng tụ.¦Do bụi từ bên ngoài bay vào.¦C
+50¦Chất rắn kết tinh có đặc điểm nào sau đây?¦Các phân tử sắp xếp hỗn loạn.¦Ví dụ điển hình là thuỷ tinh và nhựa.¦Có nhiệt độ nóng chảy xác định.¦Không có nhiệt độ nóng chảy xác định.¦C
+51¦Trong thí nghiệm xác định nhiệt dung riêng, nếu ta không khuấy nước thì sai số xảy ra là do:¦Nhiệt kế bị hỏng.¦Nhiệt độ tại các vị trí trong nước không đồng đều, dẫn đến kết quả nhiệt kế không đại diện cho cả khối nước.¦Điện trở của dây đốt bị thay đổi.¦Nước sẽ không nóng lên.¦B
+52¦Nhiệt lượng mà vật toả ra môi trường khi hạ nhiệt độ phụ thuộc vào:¦Nhiệt dung riêng của vật.¦Cả 3 yếu tố trên.¦Khối lượng vật.¦Độ giảm nhiệt độ.¦B
+53¦Sự thay đổi nhiệt độ 1 Kelvin (1 K) tương ứng với sự thay đổi:¦32 độ Celsius.¦273 độ Celsius.¦1,8 độ Celsius.¦1 độ Celsius (1 °C).¦D
+54¦Điểm ba của nước có nhiệt độ là bao nhiêu?¦0 °C¦100 °C¦0,01 °C¦-273,15 °C¦C
+55¦Sự bay hơi diễn ra nhanh hơn khi:¦Tăng diện tích mặt thoáng chất lỏng.¦Giảm tốc độ gió trên mặt thoáng.¦Giảm nhiệt độ chất lỏng.¦Tăng áp suất khí quyển trên mặt thoáng.¦A
+56¦Sự hoá hơi có thể xảy ra theo những hình thức nào?¦Sự bay hơi và sự sôi¦Chỉ có sự sôi¦Chỉ có sự bay hơi¦Sự thăng hoa và sự sôi¦A
+57¦Đơn vị của nhiệt nóng chảy riêng (λ) trong hệ SI là gì?¦J/kg.K¦J/K¦J/kg¦W/kg¦C
+58¦Nhiệt lượng kế trong các thí nghiệm vật lí nhiệt có vai trò chính là:¦Để đun nóng chất lỏng.¦Để đo nhiệt độ.¦Để hạn chế tối đa sự trao đổi nhiệt với môi trường ngoài.¦Để khuấy đều chất lỏng.¦C
+59¦Ý nghĩa của "Nhiệt hoá hơi riêng" (L) là nhiệt lượng cần để hoá hơi:¦1 kg chất lỏng từ 0 độ C đến khi hoá hơi hoàn toàn.¦1 kg chất lỏng ở nhiệt độ bất kỳ.¦Một lượng chất lỏng bất kỳ ở nhiệt độ sôi.¦1 kg chất lỏng ở nhiệt độ sôi.¦D
+60¦Một ví dụ về chất rắn kết tinh đơn tinh thể là:¦Thép¦Thạch anh¦Nhôm¦Đồng¦B
+61¦Một bình chứa khí bị rò rỉ, áp suất khí trong bình giảm đi. Theo mô hình động học phân tử, điều này là do:¦Lực hút giữa các phân tử khí tăng lên.¦Số lượng phân tử khí trong bình giảm, dẫn đến số lần va chạm lên thành bình giảm.¦Nhiệt độ khí giảm.¦Kích thước phân tử khí nhỏ đi.¦B
+62¦Tại sao khi trời nắng nóng, mặt đường nhựa thường có những vệt đen bóng chảy ra?¦Do nhựa đường chứa nhiều nước.¦Do nhựa đường hấp thụ ánh sáng.¦Nhựa đường là chất rắn vô định hình, nó mềm dần và chảy lỏng khi nhiệt độ tăng.¦Do lốp xe cọ xát sinh nhiệt.¦C
+63¦Vật liệu nào sau đây là chất rắn vô định hình?¦Sắt¦Thuỷ tinh¦Muối ăn¦Kim cương¦B
+64¦Khi thổi vào một bát cháo nóng, cháo nhanh nguội đi là vì:¦Ta cung cấp thêm Oxy cho bát cháo.¦Hơi thở của ta lạnh.¦Ta đã đẩy lớp hơi nước trên bề mặt đi, làm quá trình bay hơi (thu nhiệt) diễn ra nhanh hơn.¦Ta tạo ra sự đối lưu cưỡng bức làm tăng nhiệt độ mặt thoáng.¦C
+65¦Quá trình truyền nhiệt giữa hai vật tiếp xúc nhau sẽ kết thúc khi nào?¦Khi hai vật có cùng nhiệt độ.¦Khi nhiệt lượng hai vật bằng nhau.¦Khi hai vật cùng thể tích.¦Khi khối lượng hai vật bằng nhau.¦A
+66¦Tại sao chất rắn có hình dạng và thể tích xác định?¦Vì các phân tử không chuyển động.¦Vì lực tương tác rất mạnh giữ các phân tử ở các vị trí cân bằng xác định.¦Vì các phân tử sắp xếp hoàn toàn ngẫu nhiên.¦Vì lực tương tác phân tử rất yếu.¦B
+67¦Trong bài thực hành, tại sao không được dùng nhiệt kế y tế để đo nhiệt độ nước đang sôi?¦Vì nhiệt kế y tế quá đắt.¦Vì nhiệt kế y tế có giới hạn đo thấp (thường đến 42 °C), đo nước sôi sẽ làm nhiệt kế vỡ.¦Vì nhiệt kế y tế không đo được nước.¦Vì nhiệt kế y tế không chính xác.¦B
+68¦Điểm khác biệt lớn nhất của nội năng khí lí tưởng so với khí thực là:¦Khí lí tưởng có nội năng không đổi.¦Khí lí tưởng không có động năng.¦Khí lí tưởng có nội năng lớn hơn.¦Khí lí tưởng bỏ qua thế năng tương tác giữa các phân tử.¦D
+69¦Tại sao khi ta cầm vào một khối băng, tay ta lại bị dính chặt vào đó?¦Lớp nước mỏng trên da tay bị đông đặc lại khi tiếp xúc với khối băng rất lạnh.¦Do lực hút tĩnh điện giữa tay và băng.¦Do da tay có chứa các chất keo dính.¦Do khối băng có áp suất thấp.¦A
+70¦Công thức chuyển đổi từ nhiệt độ Celsius (t) sang nhiệt độ Kelvin (T) là:¦T = 273,15 - t¦T = t + 273,15¦T = 1,8t + 32¦T = t - 273,15¦B
+71¦Trong thí nghiệm đo nhiệt dung riêng, nếu nhiệt kế chạm vào đáy bình nhôm thì:¦Nhiệt kế sẽ bị hỏng.¦Sai số tăng do nhiệt kế đo trực tiếp nhiệt độ của nguồn nhiệt thay vì nước.¦Kết quả đo sẽ chính xác hơn.¦Không ảnh hưởng gì đến thí nghiệm.¦B
+72¦Điều kiện để một chất lỏng bắt đầu sôi là:¦Áp suất hơi khô bằng áp suất khí quyển.¦Có sự chênh lệch nhiệt độ lớn giữa đáy và mặt nước.¦Áp suất hơi bão hoà bên trong bọt khí bằng áp suất mặt thoáng.¦Nhiệt độ chất lỏng đạt 100 °C.¦C
+73¦Hiện tượng sương mù hình thành vào buổi sáng sớm là do:¦Sự thăng hoa¦Sự ngưng tụ¦Sự nóng chảy¦Sự bay hơi¦B
+74¦Tại sao các bọt khí trong nồi nước đang sôi lại to dần khi đi từ đáy lên mặt nước?¦Do bọt khí hút thêm Oxy từ nước.¦Do các phân tử chui vào bọt khí nhiều hơn.¦Do áp suất thuỷ tĩnh giảm đi khi bọt khí đi lên cao.¦Do nhiệt độ ở mặt nước cao hơn.¦C
+75¦Một lượng nước 0.5 kg cần thu nhiệt lượng bao nhiêu để tăng từ 20 °C lên 30 °C? (Biết c của nước khoảng 4180 J/kg.K)¦20 900 J¦41 800 J¦83 600 J¦2 090 J¦A
+76¦1 calo (cal) xấp xỉ bằng bao nhiêu Jun (J)?¦3,6.10^6 J¦1000 J¦4,186 J¦1 J¦C
+77¦Hiện tượng các phân tử khí va chạm vào thành bình tạo ra áp suất được gọi là:¦Sự đối lưu.¦Tác dụng lực của dòng phân tử.¦Sự truyền nhiệt.¦Sự bay hơi.¦B
+78¦Tại sao quần áo phơi trong bóng râm vẫn có thể khô?¦Do quần áo tự thoát nước ra.¦Do gió mang nhiệt đến.¦Do sự bay hơi diễn ra ở mọi nhiệt độ, miễn là mặt thoáng không bị bão hoà hơi nước.¦Do ánh sáng khuếch tán.¦C
+79¦Khi cung cấp nhiệt lượng cho một vật mà không làm thay đổi trạng thái và thể tích, thì:¦Nội năng không đổi.¦Thế năng phân tử tăng lên.¦Động năng trung bình của các phân tử tăng lên.¦Động năng phân tử giảm.¦C
+80¦Khi hai vật có nhiệt độ khác nhau tiếp xúc nhau, quá trình truyền nhiệt sẽ diễn ra như thế nào?¦Từ vật có khối lượng lớn sang vật có khối lượng nhỏ.¦Từ vật có nhiệt độ cao sang vật có nhiệt độ thấp.¦Từ vật có nhiệt năng lớn sang vật có nhiệt năng nhỏ.¦Từ vật có thể tích lớn sang vật có thể tích nhỏ.¦B
+81¦"Nhiệt năng" và "Nội năng" khác nhau như thế nào?¦Nội năng chỉ có ở vật nóng, nhiệt năng có ở mọi vật.¦Nhiệt năng có thể đo bằng nhiệt kế, nội năng thì không.¦Nhiệt năng là một phần của nội năng (động năng nhiệt).¦Là một, không có gì khác.¦C
+82¦Cấu trúc đa tinh thể được tạo thành từ:¦Các hạt phấn hoa.¦Các phân tử không có trật tự.¦Rất nhiều tinh thể nhỏ sắp xếp hỗn độn.¦Một tinh thể khổng lồ duy nhất.¦C
+83¦Tại sao khi ta mở cửa lò nướng đang nóng, ta thấy một luồng khí nóng hắt vào mặt?¦Do sự đối lưu của không khí nóng từ trong lò thoát ra ngoài.¦Do sự dẫn nhiệt của không khí.¦Do lò nướng bị hỏng.¦Do bức xạ nhiệt.¦A
+84¦Nước là chất có sự ngoại lệ về cấu trúc phân tử khi chuyển từ rắn sang lỏng. Cụ thể là:¦Nước đá không có cấu trúc tinh thể.¦Phân tử nước bị phân huỷ khi nóng chảy.¦Khoảng cách phân tử ở thể lỏng nhỏ hơn ở thể rắn.¦Lực tương tác ở thể lỏng yếu hơn thể khí.¦C
+85¦Một miếng đồng và một miếng nhôm có cùng khối lượng. Để tăng cùng một lượng nhiệt độ, miếng nào cần nhiều nhiệt lượng hơn? (Biết c_nhôm > c_đồng)¦Hai miếng cần nhiệt lượng như nhau.¦Miếng nhôm.¦Miếng đồng.¦Tuỳ thuộc vào hình dạng của chúng.¦B
+86¦Trong hệ SI, đơn vị của nhiệt hoá hơi riêng là:¦J¦J/kg.K¦J/kg¦J.kg¦C
+87¦Chất nào sau đây thường được dùng làm chất tải nhiệt trong các máy làm lạnh?¦Nước nguyên chất.¦Thuỷ ngân.¦Các chất có nhiệt hoá hơi riêng lớn và nhiệt độ sôi thấp.¦Dầu hoá.¦C
+88¦Hiện tượng nào sau đây chứng tỏ chất rắn có cấu trúc tinh thể?¦Có hình dạng hình học xác định và nhiệt độ nóng chảy xác định.¦Có thể uốn cong được.¦Tan được trong nước.¦Có thể dẫn điện.¦A
+89¦Có mấy cách chính để làm thay đổi nội năng của một vật?¦2 (Thực hiện công và truyền nhiệt)¦1 (Chỉ truyền nhiệt)¦3 (Thực hiện công, truyền nhiệt và bức xạ)¦Chỉ thay đổi thể tích.¦A
+90¦Khi quan sát hiện tượng Brown, các hạt phấn hoa chuyển động càng nhanh khi:¦Nước trong bình càng nhiều.¦Nhiệt độ nước càng cao.¦Các hạt phấn hoa có kích thước càng lớn.¦Ánh sáng chiếu vào càng mạnh.¦B
+91¦Thí nghiệm về "nén khí trong xilanh có pit-tông kín" minh hoạ rõ nhất cho nội dung nào?¦Sự dãn nở vì nhiệt của chất lỏng.¦Sự truyền nhiệt bằng đối lưu.¦Sự nóng chảy.¦Sự thay đổi nội năng bằng cách thực hiện công.¦D
+92¦Nội năng của một vật là gì?¦Là thế năng hấp dẫn của vật.¦Là tổng động năng và thế năng tương tác của các phân tử cấu tạo nên vật.¦Là động năng chuyển động của vật đó.¦Là nhiệt lượng mà vật toả ra.¦B
+93¦Trong thí nghiệm đo nhiệt nóng chảy riêng, tại sao phải dùng nhiệt kế có độ chia nhỏ (ví dụ 0,1 °C)?¦Để rút ngắn thời gian thí nghiệm.¦Để đo được nhiệt độ cao hơn.¦Để nhiệt kế không bị vỡ khi nước sôi.¦Để quan sát chính xác sự thay đổi nhiệt độ rất nhỏ trong các giai đoạn thí nghiệm.¦D
+94¦Khi dùng quy tắc "vật nhận năng lượng thì giá trị đại số tương ứng dương", nếu hệ toả nhiệt thì:¦Q < 0¦Q > 0¦A > 0¦ΔU = 0¦A
+95¦Đơn vị của nhiệt lượng là gì?¦Kelvin (K)¦Jun (J)¦Watt (W)¦Newton (N)¦B
+96¦Điểm khác biệt cơ bản giữa chất rắn kết tinh và chất rắn vô định hình là:¦Màu sắc và độ cứng của vật liệu.¦Cấu trúc vi mô (mạng tinh thể) và nhiệt độ nóng chảy.¦Khối lượng riêng của vật chất.¦Khả năng dẫn điện và dẫn nhiệt.¦B
+97¦Khi các phân tử ở rất gần nhau (khoảng cách nhỏ hơn kích thước phân tử), lực tương tác chủ đạo là:¦Cả hai lực bằng nhau.¦Không có lực nào.¦Lực đẩy.¦Lực hút.¦C
+98¦Tại sao khi đổ mồ hôi, nếu có gió thổi ta cảm thấy mát hơn?¦Gió mang nhiệt thấp đến cơ thể.¦Gió làm tăng tốc độ bay hơi, quá trình bay hơi thu nhiệt từ cơ thể.¦Gió ngăn cản quá trình bức xạ nhiệt.¦Gió làm tăng quá trình dẫn nhiệt.¦B
+99¦Tại sao khi đun nước trên núi cao, nước sôi ở nhiệt độ thấp hơn 100 °C?¦Vì thiếu Oxy để duy trì sự cháy.¦Vì nước trên núi tinh khiết hơn.¦Vì áp suất khí quyển trên cao thấp hơn.¦Vì trên cao không khí lạnh hơn.¦C
+100¦Nhiệt độ không tuyệt đối (0 K) có ý nghĩa vi mô là gì?¦Là lúc nước đóng băng hoàn toàn.¦Là lúc mọi chất đều hoá hơi.¦Là lúc các phân tử chuyển động hỗn loạn nhất.¦Là lúc động năng chuyển động nhiệt của phân tử bằng không (hoặc tối thiểu).¦D
+101¦Trong thang nhiệt độ Kelvin, nhiệt độ của một vật không bao giờ đạt đến 0 K vì:¦Đó là giới hạn lý thuyết mà tại đó mọi chuyển động nhiệt ngừng lại (vi phạm các nguyên lí vật lí).¦Công nghệ hiện nay chưa đủ mạnh.¦Vì 0 K là nhiệt độ quá nóng.¦Vì thang Kelvin không có số 0.¦A
+102¦Ở thể rắn, các phân tử sắp xếp như thế nào?¦Hoàn toàn ngẫu nhiên.¦Trật tự và chặt chẽ.¦Khoảng cách rất lớn so với kích thước phân tử.¦Không có vị trí cân bằng xác định.¦B
+103¦Tại sao chất lỏng rất khó nén?¦Vì khi nén, lực đẩy giữa các phân tử tăng lên rất mạnh.¦Vì chất lỏng có hình dạng xác định.¦Vì các phân tử lỏng không chuyển động.¦Vì khoảng cách giữa các phân tử lỏng quá lớn.¦A
+104¦Khi quan sát các phân tử chất lỏng qua mô hình mô phỏng, ta thấy các phân tử:¦Chuyển động nhanh như phân tử chất khí.¦Luôn đổi chỗ cho nhau sau một khoảng thời gian ngắn.¦Chỉ chuyển động theo phương thẳng đứng.¦Luôn giữ khoảng cách cố định.¦B
+105¦Một hệ kín không trao đổi nhiệt với môi trường được gọi là hệ:¦Hệ đẳng nhiệt.¦Hệ chuyển thể.¦Hệ cô lập về nhiệt (hệ đoạn nhiệt).¦Hệ hở.¦C
+106¦Trạng thái cân bằng nhiệt giữa hai vật đạt được khi:¦Nhiệt lượng hai vật hấp thụ bằng nhau.¦Khối lượng và nhiệt độ hai vật bằng nhau.¦Nhiệt độ của hai vật bằng nhau.¦Nội năng của hai vật bằng nhau.¦C
+107¦Đối với chất khí lí tưởng, khi thể tích tăng gấp đôi và nhiệt độ giữ không đổi thì nội năng của nó:¦Tăng gấp đôi.¦Không thay đổi.¦Tăng gấp bốn.¦Giảm một nửa.¦B
+108¦Thí nghiệm cọ xát hai miếng kim loại vào nhau làm chúng nóng lên là ví dụ của quá trình:¦Truyền nhiệt năng từ vật này sang vật khác.¦Sự dãn nở vì nhiệt.¦Sự hoá hơi.¦Chuyển hoá từ cơ năng sang nội năng.¦D
+109¦Trong mô hình động học phân tử, các phân tử chất khí chuyển động như thế nào?¦Chuyển động hỗn loạn, không ngừng, chỉ va chạm mới thay đổi hướng.¦Chuyển động xung quanh các vị trí cân bằng cố định.¦Chuyển động hỗn loạn quanh các vị trí cân bằng thay đổi.¦Chuyển động theo các quỹ đạo hình tròn xác định.¦A
+110¦Nhiệt lượng cần cung cấp cho khối lượng m chất lỏng để hoá hơi hoàn toàn ở nhiệt độ sôi là:¦Q = mcΔT¦Q = mλ¦Q = mL¦Q = m/L¦C
+112¦Tại sao khi cầm vào quai xoong bằng nhựa ta không thấy nóng bằng quai đồng?¦Nhựa dẫn nhiệt kém hơn đồng, nên tốc độ truyền nhiệt vào tay chậm hơn.¦Đồng toả nhiệt nhiều hơn nhựa.¦Đồng có nhiệt dung riêng lớn hơn nhựa.¦Nhựa có nhiệt độ thấp hơn đồng.¦A
+113¦Trong thang nhiệt độ Celsius, nhiệt độ nước đá đang tan (ở 1 atm) được chọn là:¦100 °C¦32 °F¦273 K¦0 °C¦D
+114¦Thí nghiệm đun nóng một ống nghiệm chứa nước, ở phía trên có một cục nước đá được kẹp lại ở đáy. Tại sao nước ở trên sôi mà đá ở đáy chưa tan?¦Do đá quá cứng.¦Do cục đá toả ra hơi lạnh cực mạnh.¦Do sự đối lưu của chất lỏng chỉ đưa dòng nước nóng lên trên, còn nước là chất dẫn nhiệt kém.¦Do ống nghiệm làm bằng chất cách nhiệt.¦C
+115¦Trong quá trình chuyển thể từ lỏng sang khí ở nhiệt độ sôi, năng lượng cung cấp chủ yếu dùng để:¦Tăng động năng của các phân tử.¦Thắng lực liên kết giữa các phân tử (tăng thế năng phân tử).¦Làm tăng nhiệt độ của hơi nước.¦Làm giảm thể tích của hệ thống.¦B
+116¦Tại sao các ống dẫn hơi nước nóng trong nhà máy thường có một đoạn uốn cong hình chữ U?¦Để hơi nước chảy mạnh hơn.¦Để hơi nước được lọc sạch.¦Để giảm chi phí vật liệu.¦Để ống có thể giãn nở tự do khi nhiệt độ thay đổi đột ngột mà không bị nứt gãy.¦D
+117¦Sự nóng chảy của các chất rắn vô định hình có đặc điểm:¦Không cần cung cấp nhiệt lượng.¦Nhiệt độ không đổi trong suốt quá trình.¦Luôn xảy ra ở 0 °C.¦Nhiệt độ tăng dần trong quá trình chuyển sang thể lỏng.¦D
+118¦Quá trình một chất chuyển trực tiếp từ thể rắn sang thể khí (hơi) gọi là gì?¦Sự thăng hoa¦Sự ngưng tụ¦Sự hoá hơi¦Sự ngưng kết¦A
+119¦Trong thí nghiệm đo nhiệt hoá hơi riêng của nước, nếu không đậy nắp bình thì sai số xảy ra chủ yếu do:¦Nhiệt độ nước tăng quá cao.¦Nước không sôi được.¦Mất mát nhiệt lượng và khối lượng hơi nước thoát ra môi trường.¦Làm hỏng cân điện tử.¦C
+120¦Điều nào sau đây KHÔNG ĐÚNG khi nói về sự sôi?¦Trong suốt quá trình sôi, nhiệt độ chất lỏng tiếp tục tăng.¦Sự sôi là sự hoá hơi ở cả mặt thoáng và trong lòng chất lỏng.¦Nhiệt độ sôi phụ thuộc vào áp suất mặt thoáng.¦Mỗi chất lỏng sôi ở một nhiệt độ xác định (ở áp suất chuẩn).¦A
+121¦Nhiệt hoá hơi riêng của một chất lỏng phụ thuộc vào yếu tố nào?¦Nhiệt độ ban đầu của chất lỏng.¦Khối lượng của chất lỏng.¦Áp suất bên ngoài bình chứa.¦Bản chất của chất lỏng và nhiệt độ mà ở đó nó hoá hơi.¦D
+122¦Khi thực hiện công A lên hệ và hệ truyền nhiệt Q ra môi trường thì:¦ΔU = A + Q¦ΔU = |A| + |Q|¦ΔU = A - |Q| (với Q < 0)¦ΔU = Q - A¦C
+123¦Lực tương tác giữa các phân tử (lực hút và lực đẩy) mạnh nhất ở thể nào?¦Thể rắn¦Plasma¦Thể lỏng¦Thể khí¦A
+124¦Thang nhiệt độ Kelvin được gọi là thang nhiệt độ tuyệt đối vì:¦Nó được sử dụng ở mọi quốc gia trên thế giới.¦Nó chính xác nhất trong các loại thang đo.¦Nó dựa trên trạng thái nhiệt động thấp nhất có thể có trên lý thuyết.¦Nó chia khoảng cách giữa nhiệt độ đóng băng và sôi của nước thành 100 phần.¦C
+125¦Khi một giọt nước rơi trên một tấm sắt rất nóng, nó "nhảy múa" và lâu bay hơi hơn dự kiến. Hiện tượng này liên quan đến:¦Sự tăng áp suất khí quyển cục bộ.¦Lớp hơi cách nhiệt hình thành dưới giọt nước (Hiệu ứng Leidenfrost).¦Sự thăng hoa của sắt.¦Sự nóng chảy.¦B
+126¦Tính chất nào sau đây là chung cho cả chất lỏng và chất khí?¦Có thể tích xác định.¦Có hình dạng của phần bình chứa nó.¦Rất khó nén.¦Các phân tử chỉ dao động quanh vị trí cân bằng.¦B
+127¦Tại sao khi đun nước, các bọt khí lại xuất hiện từ đáy bình?¦Do không khí từ bên ngoài chui vào.¦Do nước bị phân huỷ thành Hydro và Oxy.¦Do áp suất ở đáy bình nhỏ hơn mặt thoáng.¦Do không khí hoà tan trong nước thoát ra và hơi nước hình thành tại các tâm ngưng kết.¦D
+128¦Để đo nhiệt độ của một vật, ta phải cho nhiệt kế tiếp xúc với vật đó cho đến khi:¦Đạt trạng thái cân bằng nhiệt giữa nhiệt kế và vật.¦Nhiệt lượng của nhiệt kế bằng nhiệt lượng của vật.¦Thuỷ ngân trong nhiệt kế dâng lên cao nhất.¦Vật đó nóng chảy.¦A
+129¦Chuyển động của các phân tử chất lỏng được mô tả là:¦Chỉ đứng yên tại chỗ.¦Tự do di chuyển khắp nơi như chất khí.¦Chuyển động theo đường thẳng giữa hai lần va chạm.¦Dao động quanh các vị trí cân bằng và các vị trí này luôn thay đổi.¦D
+130¦Trong suốt thời gian chất rắn kết tinh đang nóng chảy, nhiệt độ của khối chất sẽ:¦Không thay đổi¦Tăng liên tục¦Tăng rồi giảm¦Giảm liên tục¦A
+131¦Sự bay hơi của chất lỏng xảy ra ở:¦Đáy bình chứa chất lỏng.¦Tại các bọt khí bên trong chất lỏng.¦Trong lòng chất lỏng.¦Mặt thoáng của chất lỏng.¦D
+132¦Nhiệt độ của vật đặc trưng cho:¦Độ cứng của vật.¦Mức độ chuyển động nhiệt của các phân tử cấu tạo nên vật.¦Số lượng phân tử của vật.¦Thể tích của vật.¦B
+133¦Đồ thị biểu diễn quá trình nóng chảy của nước đá theo thời gian (nhiệt độ - thời gian) có đoạn nằm ngang ứng với giai đoạn nào?¦Nước đang sôi.¦Nước đá đang nóng lên dưới 0 °C.¦Nước đá đang nóng chảy thành nước ở 0 °C.¦Nước lỏng đang nóng lên.¦C
+134¦Bộ phận "biến trở" trong thí nghiệm đo nhiệt lượng có tác dụng gì?¦Thay đổi nhiệt dung riêng của nước.¦Điều chỉnh cường độ dòng điện để kiểm soát công suất toả nhiệt.¦Dùng để ngắt mạch điện khi nước sôi.¦Đo cường độ dòng điện.¦B
+135¦Mức nhiệt độ 30 °C tương ứng với bao nhiêu độ Kelvin (lấy gần đúng)?¦243 K¦30 K¦303 K¦-243 K¦C
+136¦Trong quá trình đẳng nhiệt (nhiệt độ không đổi) của khí lí tưởng, độ biến thiên nội năng ΔU bằng:¦Q + A¦Q¦A¦0¦D
+137¦Một vật có nhiệt độ -10 °C, nhiệt độ này trong thang Kelvin là:¦263,15 K¦283,15 K¦-10 K¦273,15 K¦A
+139¦Nội năng của một lượng khí lí tưởng chỉ phụ thuộc vào yếu tố nào?¦Áp suất¦Nhiệt độ¦Khối lượng¦Thể tích¦B
+140¦Tại sao khi bơm xe đạp, thân bơm lại nóng lên?¦Do nhiệt độ không khí bên ngoài cao.¦Do ma sát giữa pit-tông và thành bơm.¦Do ta thực hiện công làm nén khí, nội năng khí tăng và truyền nhiệt ra vỏ.¦Cả B và C đều đúng.¦D
+141¦Trong mô hình động học phân tử, thể tích của các phân tử được xem là:¦Rất nhỏ so với khoảng cách giữa chúng (ở thể khí).¦Không đáng kể ở mọi thể của vật chất.¦Luôn cố định và không thể thay đổi.¦Bằng thể tích của khối chất.¦A
+142¦Hiện tượng "sương muối" gây hại cho cây trồng thực chất là:¦Nước tưới cây bị mặn.¦Muối từ biển bay vào.¦Hơi nước ngưng kết trực tiếp thành các tinh thể băng nhỏ trên lá khi nhiệt độ giảm cực thấp.¦Do nhựa cây tiết ra.¦C
+143¦Công của hệ trong nhiệt động lực học có thể được xác định thông qua sự thay đổi của:¦Khối lượng¦Thể tích¦Nhiệt độ¦Áp suất¦B
+144¦Tại sao khi sản xuất tôn lợp nhà, người ta phải làm dạng gợn sóng mà không làm tấm phẳng?¦Để nước mưa chảy nhanh hơn.¦Để giảm trọng lượng của tấm tôn.¦Để tấm tôn có thể co giãn vì nhiệt mà không làm hỏng cấu trúc mái.¦Để tăng tính thẩm mỹ cho ngôi nhà.¦C
+145¦Trong thí nghiệm đo nhiệt hóa hơi riêng của nước, việc sử dụng "bình nhiệt lượng kế hai lớp" nhằm mục đích:¦Tạo ra lớp không khí cách nhiệt, hạn chế tối đa sự thất thoát năng lượng.¦Để chứa được nhiều nước hơn.¦Để bảo vệ người làm thí nghiệm không bị bỏng.¦Để nước nhanh sôi hơn.¦A
+146¦Một hệ thức liên hệ giữa thang độ F (Fahrenheit) và thang độ C (Celsius) là:¦t(°F) = 1.8 * t(°C) + 32¦t(°F) = t(°C) + 32¦t(°F) = (t(°C) - 32) / 1.8¦t(°F) = 1.8 * t(°C)¦A
+147¦Khi nói về sự nóng chảy và đông đặc, phát biểu nào sau đây là ĐÚNG?¦Sự nóng chảy toả nhiệt ra môi trường.¦Điểm nóng chảy luôn cao hơn điểm đông đặc.¦Mọi chất đều dãn nở khi đông đặc.¦Một chất tinh khiết nóng chảy ở nhiệt độ nào thì cũng đông đặc ở nhiệt độ đó.¦D
+148¦Hiện tượng "nước đá khô" (CO2 rắn) biến trực tiếp thành hơi khi để ngoài không khí là ví dụ của:¦Sự bay hơi.¦Sự ngưng kết.¦Sự hoá hơi.¦Sự thăng hoa.¦D
+149¦Khi một vật rắn đang nóng chảy, thế năng phân tử của nó:¦Tăng lên do khoảng cách phân tử thay đổi và cấu trúc mạng tinh thể bị phá vỡ.¦Bằng không.¦Giảm đi.¦Không đổi vì nhiệt độ không đổi.¦A
+150¦Tại sao khi đun nóng một thanh sắt, chiều dài của nó lại tăng lên?¦Vì không khí chui vào bên trong thanh sắt.¦Vì khoảng cách trung bình giữa các phân tử sắt tăng lên do dao động mạnh hơn.¦Vì các phân tử sắt nở to ra.¦Vì số lượng phân tử sắt tăng lên.¦B`;
+const Q=RAW.trim().split('\n').map(l=>{const p=l.split('¦');return{n:+p[0],q:p[1],o:p.slice(2,6),a:'ABCD'.indexOf(p[6])}});
+const NOTE={97:'Ảnh gốc bị cắt nên không thấy đáp án trên Azota. Đây là đáp án tự giải: khi quá gần nhau (nhỏ hơn kích thước phân tử) lực đẩy chiếm ưu thế.'};
+const $=id=>document.getElementById(id),L='VL12_C1_LT_v1';
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={mode:'study',range:0,filter:'all',cur:0,order:[],perm:{},st:{ans:{},flag:[]},ex:null,exN:40,timer:null};
+try{const d=JSON.parse(localStorage.getItem(L));if(d&&d.ans)S.st=d}catch(e){}
+const save=()=>{try{localStorage.setItem(L,JSON.stringify(S.st))}catch(e){}};
+const pool=()=>Q.map((_,i)=>i).filter(i=>!S.range||(Q[i].n>(S.range-1)*50&&Q[i].n<=S.range*50));
+const A=()=>S.mode==='study'?S.st.ans:(S.ex?S.ex.ans:{});
+const done=id=>A()[id]!==undefined,ok=id=>A()[id]===Q[id].a;
+const reveal=id=>S.mode==='study'?done(id):!!(S.ex&&S.ex.done);
+const flagged=id=>S.st.flag.includes(id);
+const perm=id=>S.perm[id]||(S.perm[id]=[0,1,2,3]);
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function setPool(){S.order=pool();S.perm={};S.cur=0;S.filter='all'}
+function startExam(){clearInterval(S.timer);const p=sh(pool()).slice(0,S.exN);S.order=p;S.perm={};p.forEach(i=>S.perm[i]=sh([0,1,2,3]));S.cur=0;S.filter='all';
+ S.ex={ans:{},left:p.length*45,done:false};
+ S.timer=setInterval(()=>{if(S.ex.done)return clearInterval(S.timer);if(--S.ex.left<=0){S.ex.left=0;submit()}else{const t=$('tm');if(t){t.textContent=fmt(S.ex.left);t.classList.toggle('low',S.ex.left<120)}}},1000)}
+const submit=()=>{S.ex.done=true;clearInterval(S.timer);render()};
+function list(){return S.order.filter(id=>S.filter==='all'||(S.filter==='todo'&&!done(id))||(S.filter==='wrong'&&reveal(id)&&done(id)&&!ok(id))||(S.filter==='flag'&&flagged(id)))}
+function render(){
+ const e=S.mode==='exam',ids=S.order,nd=ids.filter(done).length,no=ids.filter(ok).length;
+ $('sub').textContent=Q.length+' câu trắc nghiệm lí thuyết • đáp án đã đối chiếu';
+ $('mS').classList.toggle('on',!e);$('mE').classList.toggle('on',e);
+ const rg=['Tất cả','Câu 1–50','Câu 51–100','Câu 101–150'];
+ $('rng').innerHTML='<span class="hint">Phạm vi:</span>'+rg.map((t,i)=>`<button data-r="${i}" class="${S.range===i?'on':''}">${t}</button>`).join('');
+ $('rng').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(e&&S.ex&&!S.ex.done&&!confirm('Đổi phạm vi sẽ hủy bài thi đang làm. Tiếp tục?'))return;S.range=+b.dataset.r;if(e){S.ex=null;clearInterval(S.timer);S.order=[]}else setPool();render()});
+ let h='';
+ if(e&&!S.ex){const tot=pool().length;h=`<div><b>Thi thử</b><div class="hint" style="margin:4px 0 10px">Chọn số câu (mỗi câu 45 giây). Đề được lấy ngẫu nhiên trong phạm vi đã chọn (${tot} câu).</div><div class="row">${[20,40,60,tot].map(n=>`<button data-n="${n}" class="${S.exN===n?'on':''}">${n===tot?'Tất cả ('+tot+')':n+' câu'}</button>`).join('')}<div class="sp"></div><button class="pri" id="go">▶ Bắt đầu thi</button></div></div>`}
+ else if(!e)h=`<div class="stats"><div><b>${nd}/${ids.length}</b><span>Đã làm</span></div><div><b>${no}</b><span>Đúng</span></div><div><b>${nd?Math.round(no/nd*100):0}%</b><span>Chính xác</span></div></div>`;
+ else if(!S.ex.done)h=`<div class="row"><span class="hint">Đã làm ${nd}/${ids.length}. Bấm Nộp bài để chấm điểm.</span><div class="sp"></div><span class="tm" id="tm">${fmt(S.ex.left)}</span><button class="pri" id="sb">Nộp bài</button><button id="nw">Làm đề mới</button></div>`;
+ else h=`<div class="res"><div class="hint">Kết quả bài thi thử</div><div class="big">${(no/ids.length*10).toFixed(2).replace('.',',')} / 10</div><div>Đúng ${no}/${ids.length} câu • Chưa làm ${ids.length-nd}</div><div class="row" style="justify-content:center;margin-top:10px"><button id="rv">Xem lại các câu sai</button><button id="nw">Làm đề mới</button></div></div>`;
+ $('top').innerHTML=h;
+ $('top').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.exN=+b.dataset.n;render()});
+ if($('go'))$('go').onclick=()=>{startExam();render()};
+ if($('sb'))$('sb').onclick=()=>{const n=ids.length-nd;if(!n||confirm('Còn '+n+' câu chưa làm. Nộp bài?'))submit()};
+ if($('nw'))$('nw').onclick=()=>{S.ex=null;S.order=[];render()};
+ if($('rv'))$('rv').onclick=()=>{S.filter='wrong';S.cur=0;render()};
+ $('main').style.display=(e&&!S.ex)?'none':'';
+ if(e&&!S.ex)return;
+ const fl=[['all','Tất cả câu'],['todo','Chưa làm'],['wrong','Làm sai'],['flag','Đã đánh dấu ★']];
+ $('flt').innerHTML=fl.map(f=>`<button data-f="${f[0]}" class="${S.filter===f[0]?'on':''}">${f[1]}</button>`).join('');
+ $('flt').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;S.cur=0;render()});
+ const ls=list();if(S.cur>=ls.length)S.cur=Math.max(0,ls.length-1);
+ const cid=ls[S.cur],ans=A();
+ $('pal').innerHTML=ls.map((id,k)=>{const c=done(id)?(reveal(id)?(ok(id)?'ok':'bad'):'done'):'';
+  return `<button data-k="${k}" class="${c} ${k===S.cur?'cur':''} ${flagged(id)?'fl':''}">${e?S.order.indexOf(id)+1:Q[id].n}</button>`}).join('');
+ $('pal').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.k;render()});
+ const qc=$('qc');
+ if(cid===undefined){qc.innerHTML='<p>Không có câu nào khớp với bộ lọc hiện tại.</p><button id="all">Hiển thị tất cả</button>';$('all').onclick=()=>{S.filter='all';render()};$('pv').disabled=$('nx').disabled=true;return}
+ $('pv').disabled=S.cur===0;$('nx').disabled=S.cur>=ls.length-1;
+ const q=Q[cid],r=reveal(cid),p=perm(cid),a=ans[cid];
+ const body=p.map((oi,k)=>{let c='o';if(r){if(oi===q.a)c+=' ok';else if(a===oi)c+=' bad'}else if(a===oi)c+=' sel';
+  return `<button class="${c}" data-o="${oi}"><i>${'ABCD'[k]}</i><span>${q.o[oi]}</span></button>`}).join('');
+ let ex='';if(r){const m=done(cid)?(ok(cid)?'✔ Chính xác. ':'✘ Chưa đúng. '):'Bạn chưa chọn. ';ex=`<div class="exp${NOTE[q.n]?' warn':''}"><b>${m}</b>Đáp án đúng: ${'ABCD'[p.indexOf(q.a)]}.${NOTE[q.n]?' '+NOTE[q.n]:''}</div>`}
+ qc.innerHTML=`<div class="row"><b>${e?`Câu ${S.order.indexOf(cid)+1}/${ids.length}`:'Câu '+q.n}</b><div class="sp"></div><button id="fg">${flagged(cid)?'★ Bỏ đánh dấu':'☆ Đánh dấu'}</button></div><div class="q">${q.q}</div>${body}${ex}`+
+  (!e&&r?'<div style="margin-top:10px"><button id="rd">Làm lại câu này</button></div>':'');
+ qc.querySelectorAll('.o').forEach(b=>b.onclick=()=>pick(cid,+b.dataset.o));
+ $('fg').onclick=()=>{const f=S.st.flag,i=f.indexOf(cid);i<0?f.push(cid):f.splice(i,1);save();render()};
+ if($('rd'))$('rd').onclick=()=>{delete S.st.ans[cid];save();render()};
+}
+function pick(id,oi){if(reveal(id))return;A()[id]=oi;if(S.mode==='study')save();render()}
+$('pv').onclick=()=>{S.cur--;render()};$('nx').onclick=()=>{S.cur++;render()};
+$('mS').onclick=()=>{if(S.mode==='study')return;clearInterval(S.timer);S.mode='study';setPool();render()};
+$('mE').onclick=()=>{if(S.mode==='exam')return;S.mode='exam';S.ex=null;S.order=[];render()};
+$('shQ').onclick=()=>{if(S.mode==='exam'&&!S.ex.done)return alert('Đang trong giờ thi, không thể trộn câu.');S.order=sh(S.order);S.cur=0;render()};
+$('shA').onclick=()=>{if(S.mode==='exam'&&!S.ex.done)return alert('Đang trong giờ thi, không thể xáo đáp án.');Q.forEach((_,i)=>S.perm[i]=sh([0,1,2,3]));render()};
+$('rs').onclick=()=>{if(!confirm('Xóa toàn bộ tiến độ ôn tập?'))return;S.st={ans:{},flag:[]};save();render()};
+$('th').onclick=()=>{const d=document.documentElement,dk=getComputedStyle(d).colorScheme==='dark'||d.dataset.theme==='dark';d.dataset.theme=dk?'light':'dark';$('th').textContent=dk?'🌙 Giao diện tối':'☀️ Giao diện sáng'};
+document.addEventListener('keydown',e=>{const ls=list(),id=ls[S.cur];if(e.key==='ArrowRight'&&S.cur<ls.length-1){S.cur++;render()}
+ else if(e.key==='ArrowLeft'&&S.cur>0){S.cur--;render()}
+ else if(id!==undefined&&!(S.mode==='exam'&&!S.ex)){const k='abcd'.indexOf(e.key.toLowerCase()),n=k>=0?k:'1234'.indexOf(e.key);if(n>=0)pick(id,perm(id)[n])}});
+setPool();render();
+</script>
+</body>
+</html>
