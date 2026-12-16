@@ -1,0 +1,54 @@
+const quizData = [
+  {
+    question: "Một thợ lặn ở độ sâu 30 m dưới mặt biển. Nếu thợ lặn nổi lên mặt nước quá nhanh, Nitơ không kịp vận chuyển đến phổi để thải ra ngoài mà tích lại trong cơ thể, tạo thành các bọt khí gây bệnh giảm áp. Giả sử nhiệt độ không đổi, khối lượng riêng của nước biển là 1000 kg/m³, lấy g = 9,8 m/s², áp suất khí quyển p₀ = 1,013·10⁵ Pa.",
+    image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='rgb(200,230,250)'/><rect y='60' width='400' height='240' fill='rgb(40,120,190)'/><text x='10' y='50' font-size='16' fill='black'>Mặt nước (p₀)</text><line x1='300' y1='60' x2='300' y2='250' stroke='white' stroke-width='3'/><text x='310' y='160' font-size='18' fill='white'>h = 30 m</text><ellipse cx='150' cy='250' rx='45' ry='16' fill='rgb(30,30,30)'/><circle cx='205' cy='245' r='11' fill='rgb(240,200,160)'/><ellipse cx='110' cy='262' rx='22' ry='7' fill='gold'/><circle cx='220' cy='215' r='5' fill='white'/><circle cx='232' cy='190' r='7' fill='white'/><circle cx='245' cy='160' r='9' fill='white'/></svg>",
+    statements: [
+      {
+        text: "a) Áp suất do cột nước gây ra tại độ sâu 30 m là 2,94·10⁵ Pa.",
+        answer: true,
+        explanation: "p_nước = ρgh = 1000 × 9,8 × 30 = 2,94·10⁵ Pa."
+      },
+      {
+        text: "b) Áp suất toàn phần mà thợ lặn phải chịu ở độ sâu 30 m là 2,94·10⁵ Pa.",
+        answer: false,
+        explanation: "Áp suất toàn phần gồm cả áp suất khí quyển: p = p₀ + ρgh = 1,013·10⁵ + 2,94·10⁵ ≈ 3,95·10⁵ Pa."
+      },
+      {
+        text: "c) Khi thợ lặn nổi lên, áp suất tác dụng lên bọt khí Nitơ giảm nên thể tích bọt khí giảm đi.",
+        answer: false,
+        explanation: "Nhiệt độ không đổi nên pV = const. Áp suất giảm thì thể tích bọt khí tăng (bọt khí nở ra), gây tắc mạch và chèn ép các tế bào thần kinh."
+      },
+      {
+        text: "d) Một bọt khí Nitơ có thể tích 2,00 mm³ ở độ sâu 30 m, khi lên đến mặt nước có thể tích khoảng 7,8 mm³.",
+        answer: true,
+        explanation: "Quá trình đẳng nhiệt: p₁V₁ = p₀V₂ ⇒ V₂ = (3,953·10⁵ × 2,00)/(1,013·10⁵) ≈ 7,8 mm³."
+      }
+    ]
+  },
+  {
+    question: "Để tìm hiểu mối liên hệ giữa áp suất và nhiệt độ của một khối lượng khí xác định khi thể tích không đổi, học sinh gắn một cảm biến áp suất vào miệng bình cầu thủy tinh kín (thể tích V₀) qua một ống nhựa nhỏ. Bình cầu được nhúng chìm trong chậu nước, nhiệt độ khí coi như bằng nhiệt độ nước, đo bằng nhiệt kế. Đun nóng từ từ chậu nước, sau mỗi lần đun chờ hệ cân bằng rồi ghi lại áp suất p và nhiệt độ t (°C). Ban đầu ở 20 °C (293 K), áp suất đo được là 1,00·10⁵ Pa.",
+    image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='white'/><rect x='80' y='30' width='60' height='30' rx='5' fill='rgb(60,60,60)'/><text x='100' y='50' font-size='16' fill='white'>P</text><line x1='110' y1='60' x2='110' y2='90' stroke='black' stroke-width='3'/><rect x='30' y='100' width='340' height='110' rx='20' fill='rgb(170,210,240)' stroke='black' stroke-width='2'/><circle cx='200' cy='160' r='45' fill='rgb(210,235,250)' stroke='black' stroke-width='2'/><text x='188' y='165' font-size='16'>V₀</text><path d='M110 90 Q110 70 200 70 L200 115' fill='none' stroke='black' stroke-width='3'/><rect x='55' y='90' width='10' height='100' fill='white' stroke='black'/><rect x='57' y='150' width='6' height='40' fill='red'/><text x='40' y='85' font-size='14'>t (°C)</text><polygon points='200,265 188,285 212,285' fill='orange'/><rect x='185' y='285' width='30' height='10' fill='gray'/></svg>",
+    statements: [
+      {
+        text: "a) Trong thí nghiệm này, nhiệt độ của nước là biến độc lập, áp suất của khối khí là biến phụ thuộc.",
+        answer: true,
+        explanation: "Người làm thí nghiệm chủ động thay đổi nhiệt độ (đun nóng), áp suất thay đổi theo nhiệt độ nên là biến phụ thuộc."
+      },
+      {
+        text: "b) Từ đồ thị thực nghiệm, ta kết luận được áp suất của lượng khí tỉ lệ thuận với nhiệt độ Celsius t (°C) của nó.",
+        answer: false,
+        explanation: "Khi thể tích không đổi, áp suất tỉ lệ thuận với nhiệt độ tuyệt đối T (kelvin), không tỉ lệ thuận với nhiệt độ Celsius. Đồ thị p–t là đường thẳng nhưng không đi qua gốc tọa độ."
+      },
+      {
+        text: "c) Nếu khối khí được đun nóng đến 80 °C (353 K) thì áp suất lý thuyết là 4,00·10⁵ Pa (do 80 °C gấp 4 lần 20 °C).",
+        answer: false,
+        explanation: "Phải dùng nhiệt độ Kelvin: p₂ = p₁·T₂/T₁ = 1,00·10⁵ × 353/293 ≈ 1,20·10⁵ Pa."
+      },
+      {
+        text: "d) Khi đun đến 80 °C, cảm biến chỉ đo được 1,15·10⁵ Pa. Bỏ qua sự rò rỉ khí, nguyên nhân sai lệch là do bình thủy tinh giãn nở nhiệt, thể tích bình tăng khoảng 4,8% so với ban đầu.",
+        answer: true,
+        explanation: "p₁V₁/T₁ = p₂V₂/T₂ ⇒ V₂/V₁ = (p₁T₂)/(p₂T₁) = (1,00 × 353)/(1,15 × 293) ≈ 1,048, tức thể tích tăng khoảng 4,8%."
+      }
+    ]
+  }
+];
